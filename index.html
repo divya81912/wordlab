@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Wordlab – Vocabulary &amp; Gen Z Slang</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ff;--surf:#fff;--ink:#1a1633;--mute:#6b6785;--line:#e2dff2;--sl:#e8306f;--slb:#ffe3ee;--st:#0a7f86;--stb:#d9f3f4;--shadow:0 1px 0 rgba(26,22,51,.06);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15122b;--surf:#201c3d;--ink:#f1eefc;--mute:#a49fc4;--line:#352f5e;--sl:#ff6b9c;--slb:#4a1f3a;--st:#4fd1d8;--stb:#14393f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15122b;--surf:#201c3d;--ink:#f1eefc;--mute:#a49fc4;--line:#352f5e;--sl:#ff6b9c;--slb:#4a1f3a;--st:#4fd1d8;--stb:#14393f;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;line-height:1.1;margin:0}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+.bar{max-width:960px;margin:auto;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{font-size:24px;font-weight:800;cursor:pointer}
+.logo b{color:var(--sl)}
+#q{flex:1;min-width:160px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surf);color:var(--ink);font:inherit}
+nav{display:flex;gap:4px;width:100%;overflow-x:auto}
+nav button,.chip,.btn{font:inherit;border:1px solid var(--line);background:var(--surf);color:var(--ink);padding:8px 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
+nav button[aria-current=true],.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.pri{background:var(--sl);border-color:var(--sl);color:#fff;font-weight:700}
+:focus-visible{outline:3px solid var(--st);outline-offset:2px}
+main{max-width:960px;margin:auto;padding:20px 16px 60px}
+.hero{display:grid;gap:16px;grid-template-columns:1.1fr 1fr;align-items:center;margin-bottom:28px}
+.hero h1{font-size:clamp(32px,6vw,52px);font-weight:800}
+.hero p{color:var(--mute);max-width:46ch}
+.chat{display:grid;gap:10px}
+.bub{padding:14px 16px;border-radius:18px;max-width:92%;cursor:pointer}
+.bub small{display:block;color:var(--mute);font-size:13px}
+.bub.a{background:var(--slb);border-bottom-left-radius:4px}
+.bub.b{background:var(--stb);border-bottom-right-radius:4px;justify-self:end}
+.bub strong{font-family:"Bricolage Grotesque",sans-serif;font-size:26px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.big{padding:20px;border-radius:16px;text-align:left;border:2px solid;cursor:pointer;font:inherit;color:var(--ink)}
+.big.st{background:var(--stb);border-color:var(--st)}.big.sl{background:var(--slb);border-color:var(--sl)}
+.big h3{font-size:22px}.big span{color:var(--mute)}
+h2{font-size:24px;margin:26px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.card{background:var(--surf);border:1px solid var(--line);border-left:6px solid;border-radius:12px;padding:14px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);box-shadow:var(--shadow)}
+.card.slang{border-left-color:var(--sl)}.card.standard{border-left-color:var(--st)}
+.card h3{font-size:20px}.card p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;margin:6px 4px 0 0;background:var(--line)}
+.tag.trending{background:var(--slb);color:var(--sl);font-weight:700}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+#modal{position:fixed;inset:0;background:rgba(10,8,25,.6);display:none;align-items:center;justify-content:center;padding:16px;z-index:20}
+#modal.on{display:flex}
+.sheet{background:var(--surf);border-radius:18px;padding:22px;max-width:520px;width:100%;max-height:88vh;overflow:auto}
+.sheet h2{margin:0 0 4px;font-size:34px}
+.sheet dt{font-weight:700;margin-top:12px;color:var(--mute);font-size:13px}.sheet dd{margin:2px 0 0}
+.ex{background:var(--bg);border-radius:10px;padding:10px 12px;font-style:italic}
+.fc{min-height:230px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;border-radius:20px;background:var(--surf);border:2px solid var(--line);cursor:pointer;font-size:19px}
+.fc h2{margin:0;font-size:44px}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--surf);color:var(--ink);font:inherit;cursor:pointer}
+.opt.ok{border-color:var(--st);background:var(--stb)}.opt.no{border-color:var(--sl);background:var(--slb)}
+textarea{width:100%;min-height:110px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--surf);color:var(--ink);font:inherit}
+#out{margin-top:12px;padding:14px;border-radius:12px;background:var(--stb);min-height:60px}
+mark{background:var(--slb);color:var(--sl);border-radius:4px;padding:0 3px;text-decoration:line-through}
+ins{background:var(--st);color:var(--bg);text-decoration:none;border-radius:4px;padding:0 4px;font-weight:700}
+.muted{color:var(--mute)}
+.stats{padding:10px 14px;border-radius:12px;background:var(--surf);border:1px solid var(--line);margin-bottom:18px}.stats b{font-size:22px;color:var(--sl);font-family:"Bricolage Grotesque",sans-serif}
+@media(max-width:640px){.hero,.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:no-preference){.sheet{animation:up .18s ease-out}@keyframes up{from{transform:translateY(12px);opacity:0}}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="logo" id="home">word<b>lab</b></div>
+<input id="q" type="search" placeholder="Search any word or meaning" aria-label="Search words">
+<nav id="nav"></nav>
+</div></header>
+<main id="app"></main>
+<div id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+
+<script>
+const D=[
+["rizz","slang","noun","Charm or skill at attracting someone","He’s got so much rizz, she said yes instantly.","charisma","Short for “charisma”, popular on Twitch and TikTok","dating","intermediate","trending"],
+["delulu","slang","adjective","Holding unrealistic hopes, often in a funny way","I’m delulu if I think he’ll text back.","unrealistic","Short for “delusional”, from K-pop fan culture","social","beginner","trending"],
+["slay","slang","verb","To do something extremely well","You slayed that presentation!","excel","From ballroom and drag culture","social","beginner","trending"],
+["mid","slang","adjective","Average and not impressive","That movie was mid.","mediocre","Short for “middle”","memes","beginner","trending"],
+["no cap","slang","phrase","No lie, I’m being honest","That was the best pizza ever, no cap.","honestly","From “cap” meaning a lie","texting","beginner","trending"],
+["bet","slang","interjection","Okay, deal, sounds good","“Meet at 6?” “Bet.”","agreed","Popularised in hip-hop and gaming chat","texting","beginner","trending"],
+["ghosting","slang","verb","Suddenly cutting off contact without explanation","He ghosted me after two dates.","abandoning contact","Dating apps, 2010s","dating","intermediate","trending"],
+["bussin","slang","adjective","Really delicious or excellent","This ramen is bussin.","delicious","From Black American English","social","intermediate","fading"],
+["cooked","slang","adjective","In deep trouble or doomed","I forgot my homework, I’m cooked.","doomed","Gaming and Twitch chat","gaming","beginner","trending"],
+["sus","slang","adjective","Suspicious or shady","That email looks sus.","suspicious","Popularised by the game Among Us","gaming","beginner","fading"],
+["the ick","slang","noun","A sudden turn-off about someone","He chewed loudly and I got the ick.","aversion","Spread through TikTok","dating","intermediate","trending"],
+["touch grass","slang","phrase","Go outside, you’re too online","You’ve gamed for 12 hours, touch grass.","take a break outdoors","Gaming and Reddit","memes","beginner","trending"],
+["main character","slang","noun","Someone acting like the star of their own story","She’s in her main character era.","protagonist","TikTok self-care trend","social","intermediate","trending"],
+["cringe","slang","adjective","Awkward or embarrassing to watch","His dance was so cringe.","embarrassing","Internet culture","memes","beginner","fading"],
+["ephemeral","standard","adjective","Lasting for a very short time","Fame can be ephemeral.","fleeting","Greek ephēmeros, “lasting a day”","academic","advanced",""],
+["ubiquitous","standard","adjective","Seen or found everywhere","Smartphones are ubiquitous today.","omnipresent","Latin ubique, “everywhere”","academic","advanced",""],
+["pragmatic","standard","adjective","Focused on practical results, not theory","She took a pragmatic approach to the budget.","practical","Greek pragma, “deed”","work","intermediate",""],
+["resilient","standard","adjective","Able to recover quickly from difficulty","Children are often remarkably resilient.","tough","Latin resilire, “spring back”","emotions","intermediate",""],
+["ambiguous","standard","adjective","Open to more than one meaning","The ending of the film was ambiguous.","unclear","Latin ambiguus","academic","intermediate",""],
+["meticulous","standard","adjective","Showing great attention to detail","He is meticulous about his notes.","thorough","Latin meticulosus, “fearful”","work","advanced",""],
+["candid","standard","adjective","Honest and straightforward","Thanks for being candid with me.","frank","Latin candidus, “white, pure”","emotions","intermediate",""],
+["mitigate","standard","verb","To make something less severe","Trees help mitigate city heat.","reduce","Latin mitigare, “soften”","work","advanced",""],
+["nostalgia","standard","noun","A wistful longing for the past","Old songs fill me with nostalgia.","wistfulness","Greek nostos + algos","emotions","intermediate",""],
+["procrastinate","standard","verb","To delay doing something that must be done","I always procrastinate on taxes.","delay","Latin procrastinare","work","beginner",""],
+["eloquent","standard","adjective","Fluent and persuasive in speaking","She gave an eloquent speech.","articulate","Latin eloquens","academic","intermediate",""],
+["scrutinize","standard","verb","To examine very carefully","Auditors scrutinize every invoice.","inspect","Latin scrutari, “search”","work","advanced",""],
+["itinerary","standard","noun","A planned route or schedule for a trip","Our itinerary includes three cities.","travel plan","Latin iter, “journey”","travel","intermediate",""],
+["commute","standard","verb","To travel regularly between home and work","I commute by train.","travel to work","Latin commutare, “change”","travel","beginner",""]
+].map(a=>({word:a[0],type:a[1],pos:a[2],meaning:a[3],ex:a[4],formal:a[5],origin:a[6],cat:a[7],level:a[8],status:a[9]}));
+
+const $=s=>document.querySelector(s),app=$('#app');
+let view='home',filter='all',q='',mode='mixed',card=0,flip=false,qz=null,saved=new Set();
+try{saved=new Set(JSON.parse(localStorage.getItem('wl-saved')||'[]'))}catch(e){}
+const persist=()=>{try{localStorage.setItem('wl-saved',JSON.stringify([...saved]))}catch(e){}};
+const by=w=>D.find(x=>x.word===w);
+let st={last:'',n:0,known:[]};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem('wl-st')||'{}'))}catch(e){}
+const day=d=>d.toISOString().slice(0,10);
+function touch(w){const t=day(new Date()),y=day(new Date(Date.now()-864e5));
+ if(st.last!==t){st.n=st.last===y?st.n+1:1;st.last=t}
+ if(w&&!st.known.includes(w))st.known.push(w);
+ try{localStorage.setItem('wl-st',JSON.stringify(st))}catch(e){}}
+const live=()=>{const t=day(new Date()),y=day(new Date(Date.now()-864e5));return st.last===t||st.last===y?st.n:0};
+const say=w=>{try{const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
+const wotd=D[Math.floor(Date.now()/864e5)%D.length];
+const NAV=[['home','Home'],['learn','Learn'],['practice','Practice'],['swap','Slang vs Standard']];
+
+function nav(){$('#nav').innerHTML=NAV.map(n=>`<button data-v="${n[0]}" aria-current="${view===n[0]}">${n[1]}</button>`).join('')}
+function card_(w){return `<button class="card ${w.type}" data-w="${w.word}"><h3>${w.word}</h3><p>${w.meaning}</p><span class="tag">${w.type}</span><span class="tag">${w.level}</span>${st.known.includes(w.word)?'<span class="tag">✓ learned</span>':''}${w.status?`<span class="tag ${w.status}">${w.status}</span>`:''}</button>`}
+
+function home(){
+  const s=D.find(x=>x.word==='rizz');
+  return `<div class="stats"><b>${live()}</b> day streak · <b>${st.known.length}</b> of ${D.length} words learned${live()?'':' · answer a quiz question to start your streak'}</div><section class="hero"><div><h1>Learn the English textbooks skip.</h1><p>Standard vocabulary and real Gen Z slang in one place, so you understand both the exam and the group chat.</p>
+  <p><button class="btn pri" data-v="practice">Start a quiz</button></p></div>
+  <div class="chat" aria-label="Slang and formal pair"><div class="bub a" data-w="${wotd.word}"><small>Word of the day · tap to open</small><strong>${wotd.word}</strong><br>${wotd.meaning}</div>
+  <div class="bub b" data-w="${s.word}"><small>Slang says</small><strong>“rizz”</strong><br><small>Formal says</small>“charisma”</div></div></section>
+  <div class="two"><button class="big st" data-go="standard"><h3>Standard vocabulary</h3><span>${D.filter(x=>x.type==='standard').length} words by level and topic</span></button>
+  <button class="big sl" data-go="slang"><h3>Gen Z slang</h3><span>${D.filter(x=>x.type==='slang').length} words with real chat examples</span></button></div>
+  <h2>Trending this week</h2><div class="grid">${D.filter(x=>x.status==='trending').slice(0,6).map(card_).join('')}</div>
+  <h2>Fading out</h2><div class="grid">${D.filter(x=>x.status==='fading').map(card_).join('')}</div>`}
+
+function list(){
+  const f=[['all','All'],['standard','Standard'],['slang','Slang'],['saved','Saved ('+saved.size+')']];
+  return `<div class="row">${f.map(c=>`<button class="chip" data-f="${c[0]}" aria-pressed="${filter===c[0]}">${c[1]}</button>`).join('')}</div><div class="grid" id="res"></div>`}
+function results(){
+  const t=q.toLowerCase();
+  const r=D.filter(w=>(filter==='all'||filter===w.type||(filter==='saved'&&saved.has(w.word)))&&(!t||(w.word+w.meaning+w.cat+w.formal).toLowerCase().includes(t)));
+  $('#res').innerHTML=r.length?r.map(card_).join(''):`<p class="muted">No words match. Try a shorter search or another filter.</p>`}
+
+function practice(){
+  const m=[['mixed','Mixed'],['standard','Standard'],['slang','Slang']];
+  const modes=`<div class="row">${m.map(c=>`<button class="chip" data-m="${c[0]}" aria-pressed="${mode===c[0]}">${c[1]}</button>`).join('')}</div>`;
+  const pool=D.filter(w=>mode==='mixed'||w.type===mode);
+  const w=pool[card%pool.length];
+  return `<h2>Flashcards</h2>${modes}<div class="fc" id="fc" tabindex="0" role="button" aria-label="Flip card">${flip?`<div><h3>${w.meaning}</h3><p class="muted"><i>${w.ex}</i></p></div>`:`<div><h2>${w.word}</h2><p class="muted">${w.pos} · tap to flip</p></div>`}</div>
+  <div class="row" style="margin-top:12px"><button class="btn" data-fc="prev">Previous</button><button class="btn" data-fc="say">🔊 Listen</button><button class="btn" data-fc="save">${saved.has(w.word)?'Saved':'Save word'}</button><button class="btn pri" data-fc="next">Next card</button></div>
+  <h2>Quiz</h2><div id="quiz">${quiz()}</div>`}
+
+function startQuiz(){
+  const pool=D.filter(w=>mode==='mixed'||w.type===mode).sort(()=>Math.random()-.5).slice(0,5);
+  qz={i:0,score:0,done:false,items:pool.map(w=>({w,opts:[w,...D.filter(x=>x!==w).sort(()=>Math.random()-.5).slice(0,3)].sort(()=>Math.random()-.5),pick:null}))};
+}
+function quiz(){
+  if(!qz)return `<p class="muted">Five questions, pick the right meaning. Uses the mode you chose above.</p><button class="btn pri" data-q="start">Start quiz</button>`;
+  if(qz.done)return `<h3>You scored ${qz.score} / ${qz.items.length}</h3>${(()=>{const m=qz.items.filter(x=>x.opts[x.pick]!==x.w);return m.length?`<p class="muted">Review these words:</p><div class="grid">${m.map(x=>card_(x.w)).join('')}</div>`:'<p class="muted">No mistakes. Strong work.</p>'})()}<p><button class="btn pri" data-q="start">Play again</button></p>`;
+  const it=qz.items[qz.i];
+  return `<p class="muted">Question ${qz.i+1} of ${qz.items.length}</p><h3>What does “${it.w.word}” mean?</h3>`+
+   it.opts.map((o,k)=>{let c='';if(it.pick!==null){if(o===it.w)c='ok';else if(k===it.pick)c='no'}return `<button class="opt ${c}" data-o="${k}">${o.meaning}</button>`}).join('')+
+   (it.pick!==null?`<button class="btn pri" data-q="next">${qz.i+1<qz.items.length?'Next question':'See score'}</button>`:'');
+}
+
+function swap(){
+  const pairs=D.filter(w=>w.type==='slang');
+  return `<h2>Slang decoder</h2><p class="muted">Type a message. Slang gets crossed out and replaced with a formal version.</p>
+  <textarea id="inp" aria-label="Message to decode">That movie was mid, no cap. He’s got rizz but I got the ick.</textarea><div id="out"></div>
+  <h2>Slang and its formal twin</h2><div class="grid">${pairs.map(w=>`<button class="card slang" data-w="${w.word}"><h3>${w.word} → ${w.formal}</h3><p>${w.meaning}</p></button>`).join('')}</div>`}
+function decode(){
+  const t=$('#inp').value,sl=D.filter(w=>w.type==='slang').sort((a,b)=>b.word.length-a.word.length);
+  let h=t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+  sl.forEach(w=>{h=h.replace(new RegExp('\\b'+w.word+'\\b','gi'),m=>`<mark>${m}</mark><ins>${w.formal}</ins>`)});
+  $('#out').innerHTML=h||'<span class="muted">Your decoded message appears here.</span>'}
+
+function modal(word){
+  const w=by(word);
+  $('#sheet').innerHTML=`<h2>${w.word}</h2><span class="tag">${w.type}</span><span class="tag">${w.pos}</span><span class="tag">${w.level}</span><span class="tag">${w.cat}</span>${w.status?`<span class="tag ${w.status}">${w.status}</span>`:''}
+  <dl><dt>Meaning</dt><dd>${w.meaning}</dd><dt>${w.type==='slang'?'Example chat':'Example sentence'}</dt><dd class="ex">${w.ex}</dd>
+  <dt>${w.type==='slang'?'Formal equivalent':'Synonym'}</dt><dd>${w.formal}</dd><dt>Origin</dt><dd>${w.origin}</dd></dl>
+  <div class="row" style="margin-top:16px"><button class="btn" data-say="${w.word}">🔊 Listen</button><button class="btn pri" data-sv="${w.word}">${saved.has(w.word)?'Saved':'Save word'}</button><button class="btn" data-share="${w.word}">Copy share text</button><button class="btn" data-close>Close</button></div>`;
+  $('#modal').classList.add('on');$('#sheet button.btn.pri').focus()}
+
+function render(){nav();
+  app.innerHTML={home,learn:list,practice,swap}[view]();
+  if(view==='learn')results();if(view==='swap')decode()}
+function go(v){view=v;render();window.scrollTo(0,0)}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-v],[data-w],[data-go],[data-f],[data-m],[data-fc],[data-q],[data-o],[data-sv],[data-say],[data-share],[data-close],#home,#modal');if(!t)return;
+  const d=t.dataset;
+  if(t.id==='home')return go('home');
+  if(t.id==='modal'){if(e.target.id==='modal')$('#modal').classList.remove('on');return}
+  if('close' in d)return $('#modal').classList.remove('on');
+  if(d.say)return say(d.say);
+  if(d.v)return go(d.v);
+  if(d.go){filter=d.go;return go('learn')}
+  if(d.sv){saved.has(d.sv)?saved.delete(d.sv):saved.add(d.sv);persist();modal(d.sv);if(view==='learn')render();return}
+  if(d.share){const w=by(d.share),s=`${w.word}: ${w.meaning}. Learn more on Wordlab.`;try{navigator.clipboard.writeText(s);t.textContent='Copied'}catch(x){t.textContent=s}return}
+  if(d.w)return modal(d.w);
+  if(d.f){filter=d.f;return render()}
+  if(d.m){mode=d.m;card=0;flip=false;qz=null;return render()}
+  if(d.fc){const pool=D.filter(w=>mode==='mixed'||w.type===mode),w=pool[card%pool.length];
+    if(d.fc==='say')return say(w.word);
+    if(d.fc==='save'){saved.has(w.word)?saved.delete(w.word):saved.add(w.word);persist()}
+    else{card=(card+(d.fc==='next'?1:pool.length-1))%pool.length;flip=false}return render()}
+  if(d.q){if(d.q==='start')startQuiz();else{qz.i++;if(qz.i>=qz.items.length)qz.done=true}return $('#quiz').innerHTML=quiz()}
+  if(d.o){const it=qz.items[qz.i];if(it.pick!==null)return;it.pick=+d.o;if(it.opts[it.pick]===it.w){qz.score++;touch(it.w.word)}else touch();$('#quiz').innerHTML=quiz()}
+});
+document.addEventListener('click',e=>{if(e.target.closest('#fc')){flip=!flip;if(flip)touch();render()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('on');if((e.key==='Enter'||e.key===' ')&&e.target.id==='fc'){e.preventDefault();flip=!flip;render();$('#fc').focus()}});
+document.addEventListener('input',e=>{
+  if(e.target.id==='q'){q=e.target.value;if(view!=='learn'){view='learn';render()}else results()}
+  if(e.target.id==='inp')decode()});
+render();
+</script>
+</body>
+</html>
