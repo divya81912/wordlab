@@ -81,6 +81,71 @@ nav button[aria-current=true]{background:none;color:var(--sl);border-bottom-colo
 .act{display:flex;gap:8px;align-items:center}
 #theme{width:44px;height:40px;padding:0;font-size:18px;line-height:1;border-radius:99px}
 @media(max-width:860px){.bar{grid-template-columns:1fr auto}nav{grid-column:1/-1;order:3;justify-content:flex-start}}
+
+/* landing page */
+.lp{position:relative;isolation:isolate}
+.lp section{margin:0 0 76px}
+.lp .hero2{display:grid;grid-template-columns:1.1fr .9fr;gap:36px;align-items:center;padding:30px 0 0;position:relative}
+.lp .hero2::before{content:"";position:absolute;right:-60px;top:-50px;width:460px;height:460px;background:radial-gradient(circle,var(--slb),transparent 65%);z-index:-1}
+.lp .hero2::after{content:"";position:absolute;left:-80px;bottom:-60px;width:320px;height:320px;background:radial-gradient(circle,var(--stb),transparent 65%);z-index:-1}
+.lp .eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:700;color:var(--st);background:var(--stb);padding:6px 14px;border-radius:99px;margin-bottom:18px}
+.lp h1{font-size:clamp(42px,8.5vw,82px);font-weight:800;letter-spacing:-.035em;line-height:.98}
+.lp h1 em{font-style:normal;color:var(--sl);background:linear-gradient(transparent 64%,var(--slb) 64%);padding:0 4px;margin:0 -4px}
+.lp .lead{font-size:19px;color:var(--mute);max-width:46ch;margin:20px 0 26px}
+.lp .cta{display:flex;gap:10px;flex-wrap:wrap}
+.lp .cta .btn{padding:14px 24px;font-size:17px;border-radius:14px}
+.lp .proof{display:flex;gap:10px 22px;flex-wrap:wrap;margin-top:26px;color:var(--mute);font-size:14px}
+.lp .proof b{color:var(--ink);font-family:"Bricolage Grotesque",sans-serif;font-size:18px}
+.phone{background:var(--surf);border:1px solid var(--line);border-radius:34px;padding:18px 18px 14px;box-shadow:0 30px 70px -28px rgba(232,48,111,.45);transform:rotate(2.5deg);max-width:380px;justify-self:center;width:100%}
+.phone .top{display:flex;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:6px;font-weight:700}
+.phone .av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--sl),var(--st))}
+.msg{padding:10px 14px;border-radius:18px;margin:10px 0;max-width:86%;cursor:pointer;font-size:16px;line-height:1.4}
+.msg.in{background:var(--bg);border-bottom-left-radius:4px}
+.msg.out{background:var(--sl);color:#fff;margin-left:auto;border-bottom-right-radius:4px}
+.msg .s{font-weight:700;border-bottom:2px dashed currentColor}
+.msg.tr{background:var(--stb);font-size:14px;max-width:100%;cursor:default}
+.msg.tr small{display:block;font-weight:700;color:var(--st);margin-bottom:2px}
+@media(prefers-reduced-motion:no-preference){.msg{animation:pop .5s both}.msg:nth-of-type(2){animation-delay:.25s}.msg:nth-of-type(3){animation-delay:.6s}.msg:nth-of-type(4){animation-delay:1s}@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}}}
+.mq{overflow-x:auto;border-block:1px solid var(--line);padding:16px 0;margin:0 -16px 76px;scrollbar-width:none}
+.mq div{display:flex;gap:34px;width:max-content;padding:0 16px}
+.mw{font-family:"Bricolage Grotesque",sans-serif;font-size:30px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.mw.slang{color:var(--sl)}.mw.standard{color:var(--st)}
+@media(prefers-reduced-motion:no-preference){.mq{overflow:hidden}.mq div{animation:slide 60s linear infinite}@keyframes slide{to{transform:translateX(-50%)}}}
+.lp h2{font-size:clamp(28px,5vw,46px);letter-spacing:-.025em;margin:0 0 8px;text-align:left}
+.lp .sub{color:var(--mute);margin:0 0 24px;font-size:17px}
+.dec{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:26px;overflow:hidden;background:var(--surf)}
+.dec>div{padding:22px}
+.dec label{display:block;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.dec textarea{border:0;padding:0;min-height:120px;background:transparent;font-size:21px;line-height:1.5;resize:none;outline-offset:6px}
+.dec .o{background:var(--stb);font-size:21px;line-height:1.6;border-left:2px solid var(--ink)}
+.dec .hint{grid-column:1/-1;border-top:2px solid var(--ink);padding:12px 22px;color:var(--mute);font-size:14px}
+@media(max-width:700px){.lp .hero2,.dec{grid-template-columns:1fr}.dec .o{border-left:0;border-top:2px solid var(--ink)}.phone{transform:none}}
+.pairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.pair{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 18px;background:var(--surf);border:1px solid var(--line);border-radius:16px;cursor:pointer;font:inherit;color:var(--ink);transition:transform .15s}
+.pair:hover{transform:translateY(-3px);border-color:var(--sl)}
+.pair b{font-family:"Bricolage Grotesque",sans-serif;font-size:22px;color:var(--sl)}
+.pair i{font-style:normal;color:var(--mute)}.pair span{color:var(--st);font-weight:700}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.tile{border-radius:26px;padding:24px;border:1px solid var(--line);background:var(--surf);grid-column:span 2}
+.tile.w{grid-column:span 3}
+.tile .big2{font-family:"Bricolage Grotesque",sans-serif;font-size:54px;font-weight:800;line-height:1;letter-spacing:-.03em}
+.tile h3{font-size:22px;margin:10px 0 6px}.tile p{margin:0;color:var(--mute);font-size:15px}
+.tile.t1{background:var(--stb);border-color:var(--st)}.tile.t2{background:var(--slb);border-color:var(--sl)}
+.tile.t1 .big2{color:var(--st)}.tile.t2 .big2{color:var(--sl)}
+.tile .tag{background:var(--surf)}
+@media(max-width:700px){.tile,.tile.w{grid-column:span 6}}
+.steps2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;counter-reset:s}
+.st2{position:relative;padding:22px 22px 22px 22px;border-top:3px solid var(--ink)}
+.st2::before{counter-increment:s;content:"0" counter(s);font-family:"Bricolage Grotesque",sans-serif;font-size:44px;font-weight:800;color:var(--sl);display:block;line-height:1}
+.st2 h3{font-size:22px;margin:10px 0 4px}.st2 p{margin:0;color:var(--mute)}
+.wotd{background:var(--ink);color:var(--bg);border-radius:26px;padding:28px;margin-bottom:14px;cursor:pointer;display:grid;gap:6px;text-align:left;border:0;font:inherit;width:100%}
+.wotd small{opacity:.7;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:12px}
+.wotd strong{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(40px,8vw,68px);letter-spacing:-.03em;line-height:1}
+.wotd span{opacity:.85;font-size:18px}
+.final{text-align:center;color:#fff;border-radius:30px;padding:56px 22px;background:linear-gradient(135deg,#e8306f,#7c3aed)}
+.final h2{color:#fff;text-align:center;font-size:clamp(30px,6vw,52px)}.final p{opacity:.9;margin:0 0 26px;font-size:18px}
+.final .btn{background:#fff;color:#1a1633;border-color:#fff;font-weight:700}
+.final .btn.ghost{background:transparent;color:#fff;border-color:#fff}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 </head>
@@ -95,7 +160,7 @@ nav button[aria-current=true]{background:none;color:var(--sl);border-bottom-colo
 <div id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
 
 <script>
-const D=[
+let D=[
 ["rizz","slang","noun","Charm or skill at attracting someone","He’s got so much rizz, she said yes instantly.","charisma","Short for “charisma”, popular on Twitch and TikTok","dating","intermediate","trending"],
 ["delulu","slang","adjective","Holding unrealistic hopes, often in a funny way","I’m delulu if I think he’ll text back.","unrealistic","Short for “delusional”, from K-pop fan culture","social","beginner","trending"],
 ["slay","slang","verb","To do something extremely well","You slayed that presentation!","excel","From ballroom and drag culture","social","beginner","trending"],
@@ -137,7 +202,7 @@ const D=[
 ].map(a=>({word:a[0],type:a[1],pos:a[2],meaning:a[3],ex:a[4],formal:a[5],origin:a[6],cat:a[7],level:a[8],status:a[9]}));
 
 const $=s=>document.querySelector(s),app=$('#app');
-let view='home',filter='all',q='',mode='mixed',card=0,flip=false,qz=null,saved=new Set();
+let view='landing',filter='all',q='',mode='mixed',card=0,flip=false,qz=null,saved=new Set();
 try{saved=new Set(JSON.parse(localStorage.getItem('wl-saved')||'[]'))}catch(e){}
 const persist=()=>{try{localStorage.setItem('wl-saved',JSON.stringify([...saved]))}catch(e){}};
 const by=w=>D.find(x=>x.word===w);
@@ -150,16 +215,63 @@ function touch(w){const t=day(new Date()),y=day(new Date(Date.now()-864e5));
  try{localStorage.setItem('wl-st',JSON.stringify(st))}catch(e){}}
 const live=()=>{const t=day(new Date()),y=day(new Date(Date.now()-864e5));return st.last===t||st.last===y?st.n:0};
 const say=w=>{try{const u=new SpeechSynthesisUtterance(w);u.lang='en-US';u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}};
-const wotd=D[Math.floor(Date.now()/864e5)%D.length];
-const NAV=[['home','Home'],['learn','Learn'],['practice','Practice'],['swap','Slang vs Standard'],['about','About'],['contact','Contact']];
+let wotd=D[Math.floor(Date.now()/864e5)%D.length];
+const NAV=[['landing','Home'],['home','Dashboard'],['learn','Learn'],['practice','Practice'],['swap','Slang vs Standard'],['about','About'],['contact','Contact']];
 const CONTACT='';
 
 function nav(){$('#nav').innerHTML=NAV.map(n=>`<button data-v="${n[0]}" aria-current="${view===n[0]}">${n[1]}</button>`).join('')}
 function card_(w){return `<button class="card ${w.type}" data-w="${w.word}"><h3>${w.word}</h3><p>${w.meaning}</p><span class="tag">${w.type}</span><span class="tag">${w.level}</span>${st.known.includes(w.word)?'<span class="tag">✓ learned</span>':''}${w.status?`<span class="tag ${w.status}">${w.status}</span>`:''}</button>`}
 
 const srch=()=>`<input id="q" type="search" placeholder="Search any word or meaning" aria-label="Search words" value="${q.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}" style="width:100%;margin-bottom:16px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surf);color:var(--ink);font:inherit">`;
+
+function landing(){
+  const n=t=>D.filter(x=>x.type===t).length,
+    pairs=D.filter(x=>x.type==='slang'&&x.formal).slice(0,8),
+    mw=D.map(w=>`<span class="mw ${w.type}">${w.word}</span>`).join('');
+  return `<div class="lp">
+  <section class="hero2"><div><span class="eyebrow">✨ Free · No password needed</span>
+    <h1>Ace the exam. <em>Get the joke.</em></h1>
+    <p class="lead">Standard English vocabulary and real Gen Z slang, side by side. Understand the textbook and the group chat.</p>
+    <div class="cta"><button class="btn pri" data-v="learn">Start learning</button><button class="btn" data-v="practice">Take a quiz</button></div>
+    <div class="proof"><span><b>${n('standard')}</b> standard words</span><span><b>${n('slang')}</b> slang words</span><span><b>5</b> min quizzes</span></div></div>
+    <div class="phone" aria-label="Example chat"><div class="top"><span class="av"></span>Group chat</div>
+      <div class="msg in" data-w="rizz">Did you see Arjun talking to her? He’s got <span class="s">rizz</span> 😭</div>
+      <div class="msg out" data-w="no cap">Bro is <span class="s">cooked</span> if he forgets the exam tomorrow, <span class="s">no cap</span></div>
+      <div class="msg in" data-w="delulu">Nah I’m <span class="s">delulu</span>, I’ll study tonight</div>
+      <div class="msg tr"><small>Wordlab translation</small>“charisma”, “doomed”, “honestly”, “unrealistic”. Tap a bubble to learn more.</div></div></section>
+
+  <div class="mq" aria-hidden="true"><div>${mw}${mw}</div></div>
+
+  <section><h2>Try the slang decoder</h2><p class="sub">Type anything. Slang is crossed out and swapped for formal English instantly.</p>
+    <div class="dec"><div><label for="lpin">You type</label><textarea id="lpin">That movie was mid, no cap. He’s got rizz but I got the ick.</textarea></div>
+    <div class="o"><label>Formal English</label><div id="lpout"></div></div>
+    <div class="hint">Try: slay, bet, delulu, cooked, glow up, lowkey</div></div></section>
+
+  <section><h2>Slang and its formal twin</h2><p class="sub">Tap any pair for meaning, example and origin.</p>
+    <div class="pairs">${pairs.map(w=>`<button class="pair" data-w="${w.word}"><b>${w.word}</b><i>→</i><span>${w.formal}</span></button>`).join('')}</div>
+    <p style="margin-top:16px"><button class="btn" data-v="swap">See all pairs</button></p></section>
+
+  <section><h2>Built for how you learn</h2><p class="sub">Everything you need, nothing you don’t.</p>
+    <div class="bento">
+      <div class="tile w t1"><div class="big2">${n('standard')}</div><h3>Exam-ready words</h3><p>Standard vocabulary in beginner, intermediate and advanced levels, with synonyms and word origins.</p></div>
+      <div class="tile w t2"><div class="big2">${n('slang')}</div><h3>Real slang, real chats</h3><p>Every slang word comes with a chat example and a trending or fading label.</p></div>
+      <div class="tile"><div class="big2">🔊</div><h3>Hear it</h3><p>Tap Listen to hear any word spoken.</p></div>
+      <div class="tile"><div class="big2">🔥</div><h3>Daily streak</h3><p>Answer a quiz question each day to build your streak.</p></div>
+      <div class="tile"><div class="big2">🌙</div><h3>Light and dark</h3><p>Easy on the eyes at any hour.</p></div></div></section>
+
+  <section><h2>How it works</h2><p class="sub">Three minutes a day is enough.</p>
+    <div class="steps2"><div class="st2"><h3>Browse</h3><p>Search by word, meaning or topic.</p></div><div class="st2"><h3>Practise</h3><p>Flip flashcards and save the tricky ones.</p></div><div class="st2"><h3>Quiz</h3><p>Five questions, instant feedback, review your misses.</p></div></div></section>
+
+  <section><h2>Word of the day</h2><p class="sub">A new word every day, plus what’s hot right now.</p>
+    <button class="wotd" data-w="${wotd.word}"><small>${wotd.type} · tap to open</small><strong>${wotd.word}</strong><span>${wotd.meaning}</span></button>
+    <div class="grid">${D.filter(x=>x.status==='trending').slice(0,6).map(card_).join('')}</div></section>
+
+  <section class="final"><h2>Learn both Englishes.</h2><p>Free to use. Log in only if you want an account.</p>
+    <div class="cta" style="justify-content:center"><button class="btn" data-v="learn">Start learning</button><button class="btn ghost" data-auth="toggle">Log in</button></div></section></div>`}
+function lpd(){const i=$('#lpin');if(!i)return;const sl=D.filter(w=>w.type==='slang').sort((a,b)=>b.word.length-a.word.length);let h=i.value.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));sl.forEach(w=>{h=h.replace(new RegExp('\\b'+w.word+'\\b','gi'),m=>`<mark>${m}</mark><ins>${w.formal}</ins>`)});$('#lpout').innerHTML=h||'<span class="muted">Decoded text appears here.</span>'}
+
 function home(){
-  const s=D.find(x=>x.word==='rizz');
+  const s=D.find(x=>x.word==='rizz')||D[0];
   return `<div class="stats"><b>${live()}</b> day streak · <b>${st.known.length}</b> of ${D.length} words learned${live()?'':' · answer a quiz question to start your streak'}</div>${srch()}<section class="hero"><div><h1>Learn the English textbooks skip.</h1><p>Standard vocabulary and real Gen Z slang in one place, so you understand both the exam and the group chat.</p>
   <p><button class="btn pri" data-v="practice">Start a quiz</button></p></div>
   <div class="chat" aria-label="Slang and formal pair"><div class="bub a" data-w="${wotd.word}"><small>Word of the day · tap to open</small><strong>${wotd.word}</strong><br>${wotd.meaning}</div>
@@ -230,20 +342,20 @@ function terms(){return `<div class="page"><h1>Terms</h1><ul><li>Wordlab is prov
 function foot(){
   const L=(v,t)=>`<button class="flink" data-v="${v}">${t}</button>`;
   return `<div class="fwrap"><div class="fgrid"><div><div class="logo">word<b>lab</b></div><p class="muted">Standard vocabulary and Gen Z slang, side by side.</p><span class="tag trending">Learn. Decode. Repeat.</span></div>
-  <div><h3>Product</h3>${L('home','Home')}${L('learn','Learn')}${L('practice','Practice')}${L('swap','Slang vs Standard')}</div>
+  <div><h3>Product</h3>${L('landing','Home')}${L('learn','Learn')}${L('practice','Practice')}${L('swap','Slang vs Standard')}</div>
   <div><h3>Company</h3>${L('about','About')}${L('contact','Contact')}${L('privacy','Privacy')}${L('terms','Terms')}${L('faq','FAQ')}</div>
   ${CONTACT?`<div class="fcard"><b>Get in touch</b><p class="muted" style="margin:4px 0 8px">We’re here to help.</p><a href="mailto:${CONTACT}">${CONTACT}</a></div>`:'<div></div>'}</div>
   <div class="fbot"><span>© ${new Date().getFullYear()} Wordlab. All rights reserved.</span><span>Made with ♥ in India.</span></div></div>`}
 function render(){nav();
-  app.innerHTML={home,learn:list,practice,swap,about,faq,contact,privacy,terms}[view]();
+  app.innerHTML={landing,home,learn:list,practice,swap,about,faq,contact,privacy,terms}[view]();
   $('#foot').innerHTML=foot();
-  if(view==='learn')results();if(view==='swap')decode()}
+  if(view==='learn')results();if(view==='swap')decode();if(view==='landing')lpd()}
 function go(v){view=v;render();window.scrollTo(0,0)}
 
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-v],[data-w],[data-go],[data-f],[data-m],[data-fc],[data-q],[data-o],[data-sv],[data-say],[data-share],[data-close],#home,#modal');if(!t)return;
   const d=t.dataset;
-  if(t.id==='home')return go('home');
+  if(t.id==='home')return go('landing');
   if(t.id==='modal'){if(e.target.id==='modal')$('#modal').classList.remove('on');return}
   if('close' in d)return $('#modal').classList.remove('on');
   if(d.say)return say(d.say);
@@ -265,7 +377,7 @@ document.addEventListener('click',e=>{if(e.target.closest('#fc')){flip=!flip;if(
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('on');if((e.key==='Enter'||e.key===' ')&&e.target.id==='fc'){e.preventDefault();flip=!flip;render();$('#fc').focus()}});
 document.addEventListener('input',e=>{
   if(e.target.id==='q'){q=e.target.value;if(view!=='learn'){view='learn';render();const i=$('#q');i.focus();i.setSelectionRange(q.length,q.length)}else results()}
-  if(e.target.id==='inp')decode()});
+  if(e.target.id==='inp')decode();if(e.target.id==='lpin')lpd()});
 const SB_URL='https://xalipfxyqdeituaqtpql.supabase.co',SB_KEY='sb_publishable_KIj_b45-IrRncC3Xb7JPwQ_24ELuBJE';
 let sb=null,user=null;
 try{sb=window.supabase.createClient(SB_URL,SB_KEY)}catch(e){}
@@ -289,7 +401,15 @@ function setTheme(t){document.documentElement.dataset.theme=t;$('#theme').textCo
 {let t=null;try{t=localStorage.getItem('wl-theme')}catch(e){}
  setTheme(t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'))}
 $('#theme').addEventListener('click',()=>{const t=document.documentElement.dataset.theme==='dark'?'light':'dark';setTheme(t);try{localStorage.setItem('wl-theme',t)}catch(e){}});
-render();
+async function loadWords(){
+  if(!sb)return;
+  try{
+    const r=await sb.from('words').select('*').eq('published',true).order('id');
+    if(r.error||!r.data||!r.data.length)return;
+    D=r.data.map(x=>({word:x.word,type:x.type,pos:x.pos||'',meaning:x.meaning,ex:x.example||'',formal:x.formal||'',origin:x.origin||'',cat:x.category||'',level:x.level||'',status:x.status||''}));
+    wotd=D[Math.floor(Date.now()/864e5)%D.length];
+    render()}catch(e){}}
+render();loadWords();
 </script>
 </body>
 </html>
